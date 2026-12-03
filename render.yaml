@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: youtube-pro-ahmed
+    runtime: python
+    plan: free
+    buildCommand: "apt-get update && apt-get install -y ffmpeg || true; pip install -r requirements.txt"
+    startCommand: "gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 8 --timeout 120 app:app"
